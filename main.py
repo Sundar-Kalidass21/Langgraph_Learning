@@ -1,17 +1,24 @@
+import asyncio
 from langchain_core.messages import HumanMessage
 from app.graph import build_graph
 
-app = build_graph()
+async def run():
+    app = build_graph()
 
-result = app.invoke({
-    "topic": "chatgpt",
-    "messages": [HumanMessage(content="Teach me chatgpt")],
-    "plan": None,
-    "explanation": None,
-    "critique": None,
-    "step_count": 0
-})
+    state = await app.ainvoke({
+        "topic": "ChatGPT",
+        "messages": [HumanMessage(content="Teach me ChatGPT")],
+        "plan": None,
+        "explanation": None,
+        "critique": None,
+        "retrieved_docs": None,
+        "definitions": None,
+        "examples": None,
+        "user_feedback": None,
+        "step_count": 0,
+    })
 
-print("\n--- FINAL OUTPUT ---\n")
-for msg in result["messages"]:
-    print(msg.content)
+    for msg in state["messages"]:
+        print(msg.content)
+
+asyncio.run(run())

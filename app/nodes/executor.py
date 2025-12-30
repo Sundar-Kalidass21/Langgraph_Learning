@@ -4,12 +4,16 @@ from app.state import AgentState
 
 llm = get_llm()
 
-def executor_node(state: AgentState):
-    prompt = f"Explain the topic using this plan:\n{state['plan']}"
-    response = llm.invoke(prompt)
+async def executor_node(state: AgentState):
+    prompt = f"""
+Explain {state['topic']} using the information below:
+
+{state['retrieved_docs']}
+"""
+    response = await llm.ainvoke(prompt)
 
     return {
         "explanation": response.content,
         "messages": state["messages"] + [AIMessage(content=response.content)],
-        "step_count": state["step_count"] + 1
+        "step_count": state["step_count"] + 1,
     }
