@@ -1,0 +1,29 @@
+from langgraph.graph import StateGraph, END
+from app.state import AgentState
+from app.nodes.planner import planner_node
+from app.nodes.executor import executor_node
+from app.nodes.critic import critic_node
+from app.nodes.router import router
+
+def build_graph():
+    graph = StateGraph(AgentState)
+
+    graph.add_node("planner", planner_node)
+    graph.add_node("executor", executor_node)
+    graph.add_node("critic", critic_node)
+
+    graph.set_entry_point("planner")
+
+    graph.add_edge("planner", "executor")
+    graph.add_edge("executor", "critic")
+
+    graph.add_conditional_edges(
+        "critic",
+        router,
+        {
+            "executor": "executor",
+            END: END
+        }
+    )
+
+    return graph.compile()
