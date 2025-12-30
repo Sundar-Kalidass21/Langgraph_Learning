@@ -4,20 +4,13 @@ from app.state import AgentState
 
 llm = get_llm()
 
-def executor_node(state: AgentState):
-    context = state.get("retrieved_docs") or "No reference material."
-
+async def executor_node(state: AgentState):
     prompt = f"""
-    Use the following reference material to explain the topic clearly.
+Explain {state['topic']} using the information below:
 
-    REFERENCE:
-    {context}
-
-    PLAN:
-    {state['plan']}
-    """
-
-    response = llm.invoke(prompt)
+{state['retrieved_docs']}
+"""
+    response = await llm.ainvoke(prompt)
 
     return {
         "explanation": response.content,
