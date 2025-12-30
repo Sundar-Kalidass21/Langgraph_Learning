@@ -5,6 +5,7 @@ from app.nodes.executor import executor_node
 from app.nodes.critic import critic_node
 from app.nodes.feedback import feedback_node
 from app.nodes.router import router
+from app.nodes.retriever import retriever_node
 
 def build_graph():
     graph = StateGraph(AgentState)
@@ -13,10 +14,12 @@ def build_graph():
     graph.add_node("executor", executor_node)
     graph.add_node("critic", critic_node)
     graph.add_node("feedback", feedback_node)
+    graph.add_node("retriever", retriever_node)
 
     graph.set_entry_point("planner")
 
-    graph.add_edge("planner", "executor")
+    graph.add_edge("planner", "retriever")
+    graph.add_edge("retriever", "executor")
     graph.add_edge("executor", "critic")
     graph.add_edge("critic", "feedback")
 

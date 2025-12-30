@@ -2,3 +2,6 @@ langgraph
 langchain-core
 langchain-groq
 python-dotenv
+langchain-community>=0.2.10
+faiss-cpu>=1.8.0
+sentence-transformers>=2.6.1

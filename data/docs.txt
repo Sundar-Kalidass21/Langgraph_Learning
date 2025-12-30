@@ -1,0 +1,5 @@
+ChatGPT is a conversational AI developed by OpenAI.
+It is based on transformer architecture.
+ChatGPT is trained on large datasets of text.
+It can generate human-like responses.
+Limitations include hallucinations and lack of real-world awareness.
