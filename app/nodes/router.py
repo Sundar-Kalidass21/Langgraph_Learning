@@ -1,13 +1,17 @@
 from langgraph.graph import END
 from app.state import AgentState
 
-MAX_STEPS = 6
+MAX_STEPS = 8
 
 def router(state: AgentState):
     if state["step_count"] >= MAX_STEPS:
         return END
 
-    if state["critique"] and "IMPROVE" in state["critique"]:
+    fb = (state.get("user_feedback") or "").lower()
+    if fb == "no":
         return "executor"
 
-    return END
+    if fb == "yes":
+        return END
+
+    return "feedback"

@@ -7,4 +7,7 @@ class AgentState(TypedDict):
     plan: str | None
     explanation: str | None
     critique: str | None
+    user_feedback: str | None
     step_count: int
+
+
